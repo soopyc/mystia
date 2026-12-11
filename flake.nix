@@ -59,13 +59,14 @@
         {
           default = pkgs.mkShellNoCC {
             packages = [
-
               pkgs.nix-fast-build
               pkgs.ratchet
             ];
           };
         }
       );
+
+      kernelModules = lib.genAttrs [ "x86_64-linux" "aarch64-linux" ] (_: import ./kernelModules);
 
       nixosModules = {
         fixups = lib.modules.importApply ./modules/fixups { };
