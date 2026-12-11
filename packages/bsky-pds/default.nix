@@ -3,7 +3,7 @@
   stdenv,
   fetchFromGitHub,
   nodejs_24,
-  pnpm_10_latest, # kochan i hate you a lot
+  pnpm_10, # kochan i hate you a lot
   python311,
   makeWrapper,
   fetchPnpmDeps,
@@ -29,7 +29,7 @@ stdenv.mkDerivation (final: {
 
   nativeBuildInputs = [
     nodejs_24
-    pnpm_10_latest
+    pnpm_10
     makeWrapper
     pnpmConfigHook
     python311 # node-gyp
@@ -43,7 +43,7 @@ stdenv.mkDerivation (final: {
       src
       sourceRoot
       ;
-    pnpm = pnpm_10_latest;
+    pnpm = pnpm_10;
     fetcherVersion = 5;
     hash = "sha256-Pu2Ngj7fy+cMROcW6sr3btjN/cYow4tie2DkroFVlbY=";
   };
