@@ -2,14 +2,10 @@
   description = "Just a bunch of packages";
 
   inputs = {
-    nixpkgs.url = "nixpkgs/nixos-26.05";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
 
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    nix-update-soopy = {
-      url = "github:soopyc/nix-update";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -24,7 +20,6 @@
       self,
       nixpkgs,
       treefmt-nix,
-      nix-update-soopy,
       ...
     }@inputs:
     let
@@ -60,11 +55,10 @@
       );
 
       devShells = forAllSystems (
-        { pkgs, system }:
+        { pkgs, ... }:
         {
           default = pkgs.mkShellNoCC {
             packages = [
-              nix-update-soopy.packages.${system}.default
 
               pkgs.nix-fast-build
               pkgs.ratchet
