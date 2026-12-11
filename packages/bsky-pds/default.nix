@@ -2,8 +2,8 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  nodejs_24, # FIXME: nodejs 24 issue with ffi with better-sqlite3
-  pnpm_11,
+  nodejs_24,
+  pnpm_10_latest, # kochan i hate you a lot
   python311,
   makeWrapper,
   fetchPnpmDeps,
@@ -11,25 +11,25 @@
 }:
 stdenv.mkDerivation (final: {
   pname = "bsky-pds";
-  version = "0.5.51+ca6b5f01"; # 0.4.5051
+  version = "0.6.0+bd7e82a7"; # 0.4.5051
   # upstream versioning is like this to accomodate their (arguably terrible) auto-update legacy code
 
   patchFlags = "-p2";
-  patches = [
-    ./update-pnpm-to-11.diff
-  ];
+  # patches = [
+  #   ./update-pnpm-to-11.diff
+  # ];
 
   src = fetchFromGitHub {
     owner = "bluesky-social";
     repo = "pds";
-    rev = "ca6b5f015f77e4d9140614ff4d073e60e186d6d9";
-    hash = "sha256-p8bZW/0BO2l7Xnqxsf6r0btCZzM1ODpWbsOvwQ7n3zc=";
+    rev = "bd7e82a70ec9042a962256d83493fd294fc76726";
+    hash = "sha256-C1nQuVZ8xPb5vWREMmRHhEo46SW0S2PnrkMY3ajd5x0=";
   };
   sourceRoot = "${final.src.name}/service";
 
   nativeBuildInputs = [
     nodejs_24
-    pnpm_11
+    pnpm_10_latest
     makeWrapper
     pnpmConfigHook
     python311 # node-gyp
@@ -43,9 +43,9 @@ stdenv.mkDerivation (final: {
       src
       sourceRoot
       ;
-    pnpm = pnpm_11;
+    pnpm = pnpm_10_latest;
     fetcherVersion = 5;
-    hash = "sha256-UEaHTFOXJAzU+7Ow97aE7ixFWY/72V62Ujk5/BW+qlc=";
+    hash = "sha256-Pu2Ngj7fy+cMROcW6sr3btjN/cYow4tie2DkroFVlbY=";
   };
 
   buildPhase = ''
