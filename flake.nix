@@ -27,7 +27,7 @@
       systems = [
         "x86_64-linux"
         "aarch64-linux"
-        "x86_64-darwin"
+        # "x86_64-darwin" # sad to see this go tbh.
         "aarch64-darwin"
       ];
       forAllSystems =
