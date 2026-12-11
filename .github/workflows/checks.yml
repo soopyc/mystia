@@ -18,10 +18,10 @@ jobs:
 
     steps:
       - name: "Checkout Repository"
-        uses: "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd" # ratchet:actions/checkout@v6
+        uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" # ratchet:actions/checkout@v7
 
       - name: "Configure Nix"
-        uses: "NixOS/nix-installer-action@6b8548fe06acfb0155a50ab5d561accb215764cc" # ratchet:NixOS/nix-installer-action@main
+        uses: "NixOS/nix-installer-action@525a109640dd0e2661aece85cabc342927c86c4e" # ratchet:NixOS/nix-installer-action@main
         with:
           extra-conf: |
             experimental-features = nix-command flakes

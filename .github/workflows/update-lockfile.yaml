@@ -10,10 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repo
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # ratchet:actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
 
       - name: Install Nix
-        uses: NixOS/nix-installer-action@228d8a956062db04221c97c2794ea443194824aa # ratchet:NixOS/nix-installer-action@main
+        uses: NixOS/nix-installer-action@525a109640dd0e2661aece85cabc342927c86c4e # ratchet:NixOS/nix-installer-action@main
         with:
           extra-conf: |
             fallback = true
@@ -21,7 +21,7 @@ jobs:
             experimental-features = nix-command flakes
 
       - name: Update flake.lock
-        uses: DeterminateSystems/update-flake-lock@834c491b2ece4de0bbd00d85214bb5e83b4da5c6 # ratchet:DeterminateSystems/update-flake-lock@v28
+        uses: DeterminateSystems/update-flake-lock@da03c0f078bc4b2c37ee4f7e072d34bf8f188bb3 # ratchet:DeterminateSystems/update-flake-lock@v29
         with:
           pr-title: "flake: update lockfile"
           pr-labels: |
